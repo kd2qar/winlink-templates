@@ -258,7 +258,7 @@ function fixemail(MSGText,fieldid='email') {
         n = n.replace(/(\r\n|\n|\r)/gm," ");  
         }
     n=n.replace(/\./gm, " DOT ");  
-    n=n.replace(/\@/gm, " ATSIGN ");  
+    n=n.replace(/\@/gm, " ATSIGN ");
     n=n.replace(/\  /gm, " ");  
     n=n.replace(/\//gm, " SLASH ");  
     n=n.replace(/\_/gm, " UNDERSCORE ");
@@ -368,7 +368,11 @@ function fixpunct(MSGText, fieldid) {
     n=n.replace(/\,/gm, "");  
     n=n.replace(/\-/gm, " DASH ");         
     //test
-    n = n.replace(/DASH (\d)/gm,"M"+'$1' );  
+    // DON'T Do THIS IT MESSES THINGS UP
+    // It ASSUMES YOU MEAN TO DO AN ARITHMETIC OPERATION
+    // IF IT IS FOLLOWED BY A NUMBER SUCH AS 73
+    // IT MESSES THE COUNT AND NEEDS TO BE CORRECTED MANUALLY
+    // n = n.replace(/DASH (\d)/gm,"M"+'$1' );  
     // end test
     n=n.replace(/\?/gm, " QUERY ");  
     n=n.replace(/\!/gm, "");  
@@ -399,9 +403,18 @@ function fixpunct(MSGText, fieldid) {
     n=n.replace(/\`/gm, "");  
     n=n.replace(/\|/gm, "");  
     n=n.replace(/\=/gm, "");  
-    n=n.replace(/\ /gm, " ");  
-    n = n.replace(/\s+/g, ' ');   
-    document.getElementById(fieldid).value = n;  
+    n=n.replace(/\ /gm, " ");
+    // DON'T eliminate the spaces while typing. Super pain in the ... 
+    // if you are trying to insert a word mid sentence extra spaces
+    // get cleaned up when the text box loses focus anyway so this is
+    // redundant  
+    //n = n.replace(/\s+/g, ' ');
+
+    // ONLY STICK IT BACK IN IF IT ACTUALLY CHANGES
+    // IF IT IS DONE EVERY TIME IT KEEPS MESSING
+    // WITH THE CURSOR LOCATION
+    if (n != MSGText)
+        document.getElementById(fieldid).value = n;  
     return(n);  
     }  
 
@@ -452,7 +465,13 @@ function addthis(lnum) {
 function fix (){  
     document.getElementById("Submit").disabled = false;  
     let String1 = document.getElementById('messageText').value;  
-    String1 = fixpunct(String1, 'messageText');  
+    String1 = fixpunct(String1, 'messageText');
+    // Fix redundant spaces for final format this has been
+    // removed from fixpunct() because it causes problems while
+    // inserting new groups in the middle of the message and is
+    // very annoying
+    String1 = String1.replace(/\s+/g, ' ');
+
     String1= String1.trim();  
     let answer = String1.slice(-2); 
     if (answer== " X") {String1=String1.substring(0,String1.length - 2); } 
