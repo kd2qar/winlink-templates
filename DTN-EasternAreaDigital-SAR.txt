@@ -4,17 +4,17 @@ Def: messageDate=JAN 1
 Def: incomming=0
 Def: outgoing=0
 Def: total=0
-Def: name=JIM KUTCH
-Def: call=KY2D
-Def: zipcode=04543
-Def: state=ME
-Def: city=DAMARISCOTTA
-Def: address=PO BOX 159
+Def: name=DAVE ROY
+Def: call=W4DNA
+Def: zipcode=27534
+Def: state=NC
+Def: city=GOLDSBORO
+Def: address=120 DORIS DR
 Def: myCity=SWANTON
 Def: myState=MD
 Def: phone=
-Def: email=EMAIL JIM ATSIGN KY2D DOT COM
-Def: sendto=nts:04543@ntsme
+Def: email=EMAIL W4DNA ATSIGN ATT DOT NET
+Def: sendto=nts:27534@ntsnc
 From: <Callsign>
 To: <var sendto> 
 Source: <Callsign>
