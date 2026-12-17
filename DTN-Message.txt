@@ -29,7 +29,7 @@ NR <var messageNumber> R <CALLSIGN> <var check> <var myCity> <var myState> <var 
 <var name> <var call>
 <var address>
 <var city> <var state> <var zipcode>
-<var email>
+<var emailplus>
 BT
 <var messageText>
 BT

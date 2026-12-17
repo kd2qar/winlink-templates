@@ -529,9 +529,15 @@ State (2 char):
 Zip Code:
 <input required="required" style="width:6em;" type="text" name="zipcode" id="zipcode" onchange="updateDTNsendto();" onblur="this.value= this.value.toUpperCase();"></div></p>
 <p><div class="form-title">E-Mail:
-<input style="width: 40em" type="text" onchange="fixemail(this.value);" title= "Provide Email, phone number, or both. Without at least one delivery may not occur" 
+<!-- input style="width: 40em" type="text" onchange="fixemail(this.value);" title= "Provide Email, phone number, or both. Without at least one delivery may not occur" 
         onblur="this.value= this.value.toUpperCase();" 
-        name="email" id="email" ></div></p>
+        name="email" id="email" -->
+<textarea name="emailplus" id="emailplus" rows="3" cols="40" 
+        style="width: 40em; text-transform: uppercase;" 
+        placeholder= "Provide Email, phone number, or both. Without at least one delivery may not occur" 
+        onblur="javascript:fixemail(this.value,this.id);this.value= this.value.toUpperCase();" 
+        ></textarea>
+    </div></p>
 <p><div class="form-title">MESSAGE TEXT: 
     Check: 
     <input style="width: 7em;" name="check2" id="check2" size="10" maxlength="9" class="zentriert" readonly="readonly" value="0" type="text" />
