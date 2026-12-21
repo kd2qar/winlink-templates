@@ -1,3 +1,4 @@
+<html>
 <head>
 <!-- link href="{FormFolder}MDC_EMCOMM_Target_Station.css" rel="stylesheet" type="text/css" / -->
 <title>MDC EMMCOM Target Station Schedule</title>
@@ -126,17 +127,18 @@ function show(shown, hidden)  {
     return false;
     }
 function initialize(){
+    print("Reasonable guess for date of exercise\n");
     // Reasonable guess for date of exercise
     let d = new Date();
     let thisyear = d.getFullYear();
     let thismonth=d.getMonth();
     let thisday=d.getDate();
     let thisdow=d.getDay();
-
+    //print(thisday);
     if (thisday>7){
-        if (thismonth>11){
+        if (thismonth>10){
             thisyear+=1;
-            thismonth=1;
+            thismonth=0;
         }
         else
             thismonth+=1;
@@ -227,6 +229,7 @@ function TimeNow(Timefld, doprompt) {
     TimeStamp();
     } 
     window.onload=function(){
+        //print("ON LOAD\n");
         getit();
         initialize();
     }    
@@ -239,6 +242,8 @@ function whoopie(){
 <script type='text/javascript' language="javascript"
         src="MDC_EMCOMM_Target_station2.js"   ></script>
 </head>
+<body>
+<h3 id="debug" name="debug >EE----EE</h3>
 <h1><font color='maroon' >MDC EMCOMM Digital Exercise</font></h1>
 <form name="TargetStationSched" id='TargetStationSched'
     class="form-container"  
@@ -315,4 +320,5 @@ function whoopie(){
 <input type='submit' name='Submit' value='Cancel' method='Post' enctype='multipart/form-data' />
 </p>
 </form>
-
+</body>
+</html>

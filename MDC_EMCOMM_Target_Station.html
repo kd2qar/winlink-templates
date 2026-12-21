@@ -132,15 +132,20 @@ function initialize(){
     let thismonth=d.getMonth();
     let thisday=d.getDate();
     let thisdow=d.getDay();
-
+    //let db = document.getElementById('debug');
+    //let txtdbg = '1. thisday ' + thisday + ', thismonth=' + thismonth + ', thisyear=' + thisyear + ' || ';
     if (thisday>7){
-        if (thismonth>11){
+        //txtdbg += ' thisday>7 \n'
+        if (thismonth>10){
+            //txtdbg += ' thismonth>10 \n'
             thisyear+=1;
-            thismonth=1;
+            thismonth=0;
         }
         else
             thismonth+=1;
     }
+    //txtdbg = txtdbg + '2. thisday ' + thisday + ', thismonth=' + thismonth + ', thisyear=' + thisyear + ' || ';
+    //db.innerText = txtdbg; 
     let form = document.forms[0]; 
     form.ExYear.value=thisyear;
     form.ExMonth.value = shortmonth(thismonth);
@@ -232,6 +237,7 @@ function TimeNow(Timefld, doprompt) {
     }    
 </script>
 </head>
+<!-- <textarea id="debug" rows="3" cols="80">ee</textarea> -->
 <h1><font color='maroon' >MDC EMCOMM Digital Exercise</font></h1>
 <form class="form-container" id='TargetStationSched' method='post' action='http://{FormServer}:{FormPort}' enctype='multipart/form-data'>
 <div class="form-title"><h2>Target Station Schedule</h2></div>
