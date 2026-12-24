@@ -12,7 +12,7 @@ Def: city=GOLDSBORO
 Def: address=120 DORIS DR
 Def: myCity=SWANTON
 Def: myState=MD
-Def: phone=
+Def: phone=919 738 4165
 Def: email=EMAIL W4DNA ATSIGN ATT DOT NET
 Def: sendto=nts:27534@ntsnc
 From: <Callsign>
