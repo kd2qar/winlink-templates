@@ -4,7 +4,27 @@ Def: address=MDCWINLINK-1
 Def: ccstations=K3JSJ; KB3SPH; KN3U; N3HU; N3WOF; NS3X
 Def: ccstations=AC3EW; K3JSJ; KB3SPH; KG4K;  KN3U; N3HU; N3WOF; NS3X; N3XL
 Def: winlinkmodev=Vara HF P2P (500 or 2300 Hz BW)
-Def: winlinkmode=ARDOP 2000/500/B HF P2P
+Def: winlinkmode=ARDOP 2400/2000/500/B HF P2P
+
+Def: REF221b=(FCC Part 97.221(b)), Automatically Controlled Digital Station (ACDS) sub-bands for wide band RTTY or data emissions on HF bands are:
+Def: REF221b=Allowable regions for wide bandwidth ACDS and Beaconing
+Def: REF221b=• 80m: 3.585–3.600 MHz
+Def: REF221b=• 40m: 7.100–7.105 MHz
+Def: REF221b=• 30m: 10.140–10.150 MHz
+Def: REF221b=• 20m: 14.0950–14.0995 MHz and 14.1005–14.112 MHz
+Def: REF221b=• 17m: 18.105–18.110 MHz
+Def: REF221b=• 15m: 21.090–21.100 MHz
+Def: REF221b=• 12m: 24.925–24.930 MHz
+Def: REF221b=• 10m: 28.120–28.189 MHz
+Def: REF221b=6m and shorter wavelengths: Automatic control is permitted under § 97.221(b) (subject to band/emission rules).
+
+Def: MDCSUGG=Suggested Winlink frequencies (12/30/2026)
+Def: MDCSUGG=80M a, Center frequency 3586.500 KHz  (Dial 3585.000) 
+Def: MDCSUGG=80M b. Center frequency 3598.500 KHz  (Dial 3597.000) 
+Def: MDCSUGG=40M a. Center frequency 7104.000 Khz  (Dial 7102.500) (500Hz BW only) (wide band strays outside the allowable region)
+Def: MDCSUGG=40M b. Center frequency 7109.500 Khz  (Dial 7108.000) (500Hz BW only).
+Def: MDCSUGG=40M legal: CF  7103.8 (Dial 7102.3)
+
 
 To: <var address>
 Cc: <var ccstations>
@@ -24,14 +44,14 @@ Dates/Hours of operation: <var Day2> <var ExMonth> 1900-2100 ET
 WINLINK
 Winlink HF Target Station Callsign: <Callsign>
 Mode of Operation: <var winlinkmode>
-Center frequency: 30M, 10.144.000 MHz, Operations: <var Day1> <var ExMonth>, 0800-1700 ET
-Center frequency: 40M, 7.101.500 MHz, Operations: <var Day2> <var ExMonth>, 0800-1700 ET
-Center frequency: 80M, 3.591.000 MHz, Operations: <var Day1> <var ExMonth> 0000-0600 ET, <var Day1> <var ExMonth> 2000 - <var Day2> <var ExMonth> 0600 ET
+Center frequency: 30M, 10.144.000 MHz (10.142.500 Dial), Operations: <var Day1> <var ExMonth>, 0800-1700 ET
+Center frequency: 40M,  7.103.800 MHz ( 7.102.300 Dial), Operations: <var Day2> <var ExMonth>, 0800-1700 ET
+Center frequency: 80M,  3.591.000 MHz ( 3.589.500 Dial), Operations: <var Day1> <var ExMonth> 0000-0600 ET, <var Day1> <var ExMonth> 2000 - <var Day2> <var ExMonth> 0600 ET
 
 Winlink HF Target Station Callsign: <Callsign>
 Mode of Operation: PACTOR/VARA/ARDOP HF Radio-only
 Center frequency: Any HF Radio-only capable RMS
-Dates of operation: <var Day1> <var ExMonth> - <var Day2> <var ExMonth>
+Dates of operation: <var Day1> <var ExMonth> - <var Day3> <var ExMonth>
 
 VARAC
 VarAC HF Target Station Callsign: <Callsign>
